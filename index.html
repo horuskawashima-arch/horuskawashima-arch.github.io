@@ -67,6 +67,7 @@ dt{color:var(--mute);font-size:14px}dd{margin:0;font-weight:700}
 footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mute);font-size:13px}
 [hidden]{display:none!important}
 @media(max-width:560px){.two,.g2{grid-template-columns:1fr}dl{grid-template-columns:6.5em 1fr}.item{grid-template-columns:1fr}}
+.item{padding:0;overflow:hidden;grid-template-columns:240px 1fr;gap:0;align-items:stretch}.item .th{position:relative;aspect-ratio:auto;border-radius:0;font-size:32px}.item .th img{position:absolute;inset:0}.item .bd{padding:16px 20px;align-content:center}@media(max-width:560px){.item{grid-template-columns:1fr}.item .th{aspect-ratio:16/9}}@media(min-width:561px){.list.grid .item{padding:0;grid-template-columns:1fr}.list.grid .item .th{aspect-ratio:16/9}.list.grid .item .bd{padding:10px}}
 </style>
 </head>
 <body>
@@ -103,7 +104,7 @@ function rel(d){return d?fmt(d):"発売日未定"}
 function thumb(p){var d=el("div","th");function fb(){d.textContent=(p.game||"?").charAt(0)}if(p.thumb){var im=document.createElement("img");im.alt="";im.loading="lazy";im.onerror=function(){d.textContent="";fb()};im.src=p.thumb;d.appendChild(im)}else fb();return d}
 var USE=["誰でも楽しめる"];var KIND=["ローグライク・ライト"];var TAGS=USE.concat(KIND);
 var POSTS=[
-{id:"2026-12-02-sushisnk",date:"2026-12-02",game:"SUSHISNK",title:"SUSHISNK:お寿司列車で危険な宇宙を駆け抜けろ",video:"cOyyg3uZSFE",genre:"アクション",rel:"",thumb:"images/SUSHISNK.png",perm:"ok",demo:true,len:"30分程度",dif:"ややむずかしい",ply:"1人",price:"未発表",spoil:false,tags:["誰でも楽しめる","ローグライク・ライト"],hl:[],one:"ローグライク系だが、寿司のかわいさで視聴者も楽しみやすい。",review:"独特な操作が難しかったけどそれが癖になった。本来は視聴者に楽しさが伝わりづらいローグライク系だけど、寿司という親しみやすさや見た目のかわいらしさで、視聴者もすごく楽しんでくれた。赤身や白身、軍艦などいろんな組み合わせでそれぞれの強みがあって、多様なゲーム攻略が楽しめた。",pro:"独特な操作方法が、慣れると癖になる\n赤身・白身・軍艦など、組み合わせごとに強みがあり、攻略の幅が広い\n見た目がかわいく、視聴者も楽しみやすい",con:"独特な操作に慣れるまでは難しい"}];
+{id:"2026-12-02-sushisnk",date:"2026-12-02",game:"SUSHISNK",title:"SUSHISNK:お寿司列車で危険な宇宙を駆け抜けろ",video:"cOyyg3uZSFE",genre:"アクション",rel:"",thumb:"images/sushisnk.jpg",perm:"ok",demo:true,len:"30分程度",dif:"ややむずかしい",ply:"1人",price:"未発表",spoil:false,tags:["誰でも楽しめる","ローグライク・ライト"],hl:[],one:"ローグライク系だが、寿司のかわいさで視聴者も楽しみやすい。",review:"独特な操作が難しかったけどそれが癖になった。本来は視聴者に楽しさが伝わりづらいローグライク系だけど、寿司という親しみやすさや見た目のかわいらしさで、視聴者もすごく楽しんでくれた。赤身や白身、軍艦などいろんな組み合わせでそれぞれの強みがあって、多様なゲーム攻略が楽しめた。",pro:"独特な操作方法が、慣れると癖になる\n赤身・白身・軍艦など、組み合わせごとに強みがあり、攻略の幅が広い\n見た目がかわいく、視聴者も楽しみやすい",con:"独特な操作に慣れるまでは難しい"}];
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function ytId(v){v=(v||"").trim();if(/^[\w-]{11}$/.test(v))return v;var m=v.match(/(?:v=|youtu\.be\/|\/live\/|\/shorts\/|\/embed\/)([\w-]{11})/);return m?m[1]:""}
 function fmt(d){var p=(d||"").split("-");return p.length===3?p[0]+"年"+(+p[1])+"月"+(+p[2])+"日":d}
