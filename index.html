@@ -96,14 +96,14 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mute);fo
 <script>
 var PERM={ok:"配信OK",guide:"条件つきOK",unknown:"要確認"};
 var LEN=["10分以内","30分程度","1時間程度","2時間以上","未確認"];
-var DIF=["やさしい","ふつう","むずかしい","未確認"];
+var DIF=["やさしい","ふつう","ややむずかしい","むずかしい","未確認"];
 var PLY=["1人","2人以上","視聴者参加"];
 var GEN=["アクション","シューティング","プラットフォーマー","パズル","RPG","アドベンチャー","ノベル","シミュレーション","経営・育成","ストラテジー","カード・ボード","リズム・音ゲー","レース・スポーツ","対戦・パーティー","ホラー","カジュアル","その他"];
 function rel(d){return d?fmt(d):"発売日未定"}
 function thumb(p){var d=el("div","th");function fb(){d.textContent=(p.game||"?").charAt(0)}if(p.thumb){var im=document.createElement("img");im.alt="";im.loading="lazy";im.onerror=function(){d.textContent="";fb()};im.src=p.thumb;d.appendChild(im)}else fb();return d}
-var USE=["寝落ち向き","初見反応","記録挑戦","短時間","協力プレイ","対戦","ネタバレ注意"];var KIND=["ローグライク・ライト","ソウルライク","メトロイドヴァニア","デッキ構築","物理演算","放置・インクリメンタル","サバイバル","クラフト","タワーディフェンス","脱出・謎解き","探索","弾幕","スローライフ","ストーリー重視","動物が主人公","スイカゲーム系"];var TAGS=USE.concat(KIND);
+var USE=["誰でも楽しめる"];var KIND=["ローグライク・ライト"];var TAGS=USE.concat(KIND);
 var POSTS=[
-{id:"2026-12-02-sushisnk",date:"2026-12-02",game:"SUSHISNK",title:"SUSHISNK:お寿司列車で危険な宇宙を駆け抜けろ",video:"cOyyg3uZSFE",genre:"アクション",rel:"",thumb:"",perm:"unknown",demo:true,len:"未確認",dif:"未確認",ply:"1人",price:"未確認",spoil:false,tags:[],hl:[],one:"",pro:"",con:""}];
+{id:"2026-12-02-sushisnk",date:"2026-12-02",game:"SUSHISNK",title:"SUSHISNK:お寿司列車で危険な宇宙を駆け抜けろ",video:"cOyyg3uZSFE",genre:"アクション",rel:"",thumb:"images/sushisnk.jpg",perm:"ok",demo:true,len:"30分程度",dif:"ややむずかしい",ply:"1人",price:"未発表",spoil:false,tags:["誰でも楽しめる","ローグライク・ライト"],hl:[],one:"ローグライク系だが、寿司のかわいさで視聴者も楽しみやすい。",review:"独特な操作が難しかったけどそれが癖になった。本来は視聴者に楽しさが伝わりづらいローグライク系だけど、寿司という親しみやすさや見た目のかわいらしさで、視聴者もすごく楽しんでくれた。赤身や白身、軍艦などいろんな組み合わせでそれぞれの強みがあって、多様なゲーム攻略が楽しめた。",pro:"独特な操作方法が、慣れると癖になる\n赤身・白身・軍艦など、組み合わせごとに強みがあり、攻略の幅が広い\n見た目がかわいく、視聴者も楽しみやすい",con:"独特な操作に慣れるまでは難しい"}];
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function ytId(v){v=(v||"").trim();if(/^[\w-]{11}$/.test(v))return v;var m=v.match(/(?:v=|youtu\.be\/|\/live\/|\/shorts\/|\/embed\/)([\w-]{11})/);return m?m[1]:""}
 function fmt(d){var p=(d||"").split("-");return p.length===3?p[0]+"年"+(+p[1])+"月"+(+p[2])+"日":d}
@@ -146,7 +146,7 @@ box.appendChild(facts(p));
 var id=ytId(p.video),vb=el("div","video");
 if(id){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+id;f.title=p.title||"配信動画";f.allow="encrypted-media; picture-in-picture";f.allowFullscreen=true;f.loading="lazy";vb.appendChild(f)}else vb.textContent="動画が未設定です。YouTubeのURLを入れると、ここに埋め込まれます。";
 box.appendChild(vb);
-box.appendChild(el("p",null,p.one||""));
+box.appendChild(el("p",null,p.one||""));if(p.review)box.appendChild(el("p",null,p.review));
 var b=el("section","box");b.appendChild(el("h2",null,"配信のための情報"));var d=document.createElement("dl");
 [["ジャンル",p.genre],["発売日",rel(p.rel)],["配信許可",PERM[p.perm]||"要確認"],["体験版",p.demo?"あり":"なし"],["1プレイの長さ",p.len],["難易度",p.dif],["人数・参加",p.ply],["価格",p.price],["ネタバレ",p.spoil?"注意が必要":"気にならない"]].forEach(function(r){d.appendChild(el("dt",null,r[0]));d.appendChild(el("dd",null,r[1]||"-"))});b.appendChild(d);box.appendChild(b);
 if(p.hl&&p.hl.length){var h=el("section","box");h.appendChild(el("h2",null,"動画の見どころ"));var u=el("ul","hl");p.hl.forEach(function(x){var li=el("li");if(id){var a=el("a",null,x.t);a.href="https://www.youtube.com/watch?v="+id+"&t="+sec(x.t)+"s";a.target="_blank";a.rel="noopener";li.appendChild(a)}else li.appendChild(el("b",null,x.t+" "));li.appendChild(document.createTextNode(x.x));u.appendChild(li)});h.appendChild(u);box.appendChild(h)}
