@@ -55,7 +55,7 @@ input[type=search]{flex:1;min-width:180px;border-radius:999px;padding:10px 20px}
 .th{position:relative;aspect-ratio:auto;background:var(--surface2);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--mute);font-weight:900;font-size:32px}
 .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
 .item:hover .th img{transform:scale(1.05)}
-#more{display:grid;gap:12px}.filters #mb{justify-self:start}
+#more{display:grid;gap:12px}.filters #mb{justify-self:start}.filters #rb{color:var(--mute)}
 article.post{padding:40px 0 64px}
 .post h1{font-size:clamp(28px,6vw,46px);line-height:1.25;margin:6px 0 14px;font-weight:900}
 .video{margin:20px 0;aspect-ratio:16/9;background:#000;border:2px solid var(--line);border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);padding:0}
@@ -92,7 +92,7 @@ footer{border-top:2px dashed var(--line);padding:22px 0 32px;color:var(--mute);f
 </div></header>
 <main class="wrap">
 <section id="v-top" hidden>
-<div class="hero"><h1>配信のネタになる<br>インディーゲーム探し。</h1><p>配信許可、1プレイの長さ、向いている配信スタイルで絞り込めます。点数は付けず、事実と見どころを載せています。</p></div>
+<div class="hero"><h1>配信のネタになる<br>インディーゲーム探し。</h1><p>実際にYouTube配信でプレイしたものを紹介しています。</p></div>
 <div class="filters" id="filters"></div>
 <div class="bar"><div class="count" id="count" aria-live="polite"></div><div class="vt" id="vt" role="group" aria-label="表示切り替え"></div></div>
 <div class="list" id="list"></div>
@@ -110,11 +110,12 @@ footer{border-top:2px dashed var(--line);padding:22px 0 32px;color:var(--mute);f
 </main>
 <footer><div class="wrap">非公式の個人サイトです。掲載情報には誤りがある場合があります。配信・動画投稿の前に、必ず各ゲームの公式ガイドラインを確認してください。</div></footer>
 <script>
-var PERM={ok:"配信OK",guide:"条件つきOK",unknown:"要確認"};
+var PERM={ok:"配信OK",guide:"条件つきOK",unknown:"配信要確認"};
 var LEN=["10分以内","30分程度","30分以上","1時間程度","2時間以上","未確認"];
 var DIF=["やさしい","ふつう","ややむずかしい","むずかしい","未確認"];
 var PLY=["1人","1〜8人","2人以上","視聴者参加"];
 var GEN=["アクション","シューティング","プラットフォーマー","パズル","RPG","アドベンチャー","ノベル","シミュレーション","経営・育成","ストラテジー","カード・ボード","リズム・音ゲー","レース・スポーツ","対戦・パーティー","ホラー","カジュアル","その他"];
+function priceOk(v){return !!v&&v!=="未発表"}
 function rel(d){return d?fmt(d):"発売日未定"}
 function thumb(p){var d=el("div","th");function fb(){d.textContent=(p.game||"?").charAt(0)}if(p.thumb){var im=document.createElement("img");im.alt="";im.loading="lazy";im.onerror=function(){d.textContent="";fb()};im.src=p.thumb;d.appendChild(im)}else fb();return d}
 var USE=["誰でも楽しめる","雑談向き","やりこみ系"];var KIND=["ローグライク・ライト","スイカゲームライク","ローグライク","デッキ構築"];var TAGS=USE.concat(KIND);
@@ -128,7 +129,7 @@ function fmt(d){var p=(d||"").split("-");return p.length===3?p[0]+"年"+(+p[1])+
 function sec(t){var p=(t||"").split(":").map(Number),s=0;if(p.some(isNaN))return 0;p.forEach(function(n){s=s*60+n});return s}
 function facts(p){var b=el("div","facts");
 function f(x,c){b.appendChild(el("span","f"+(c?" "+c:""),x))}
-if(p.genre)f(p.genre);f(PERM[p.perm]||"要確認",p.perm==="ok"?"ok":"warn");if(p.demo)f("体験版あり","ok");f("1プレイ "+p.len);f("難易度 "+p.dif);f(p.ply);if(p.spoil)f("ネタバレ注意","warn");return b}
+if(p.genre)f(p.genre);f(PERM[p.perm]||"配信要確認",p.perm==="ok"?"ok":"warn");if(p.demo)f("体験版あり","ok");f("1プレイ "+p.len);f("難易度 "+p.dif);f(p.ply);if(p.spoil)f("ネタバレ注意","warn");return b}
 /* list */
 var F={q:"",perm:"",len:"",dif:"",genre:"",sort:"post",demo:false,tags:[],view:(function(){try{return localStorage.getItem("indie-view")==="grid"?"grid":"list"}catch(e){return"list"}})()};
 function sel(box,label,key,opts,map){var r=el("div","frow");r.appendChild(el("b",null,label));var s=document.createElement("select");s.setAttribute("aria-label",label);var o=el("option","","すべて");o.value="";s.appendChild(o);opts.forEach(function(v){var o=el("option","",map?map[v]:v);o.value=v;s.appendChild(o)});s.onchange=function(){F[key]=s.value;renderList()};r.appendChild(s);return r}
@@ -141,7 +142,8 @@ box.appendChild(sel(box,"ジャンル","genre",GEN));box.appendChild(sel(box,"1�
 var r3=el("div","frow"),r4=el("div","frow");r3.appendChild(el("b",null,"向き"));r4.appendChild(el("b",null,"系統"));
 TAGS.forEach(function(t){var b=el("button","tag",t);b.type="button";b.setAttribute("aria-pressed","false");b.onclick=function(){var i=F.tags.indexOf(t);if(i<0)F.tags.push(t);else F.tags.splice(i,1);b.setAttribute("aria-pressed",i<0?"true":"false");renderList()};(USE.indexOf(t)>=0?r3:r4).appendChild(b)});
 box.appendChild(r3);box.appendChild(r4);var vt=document.getElementById("vt");[["list","リスト"],["grid","グリッド"]].forEach(function(a){var b=el("button","tag",a[1]);b.type="button";b.dataset.v=a[0];b.onclick=function(){F.view=a[0];try{localStorage.setItem("indie-view",a[0])}catch(e){}renderList()};vt.appendChild(b)})})();
-(function(){var box=document.getElementById("filters"),kids=Array.prototype.slice.call(box.children),more=el("div");more.id="more";more.hidden=true;kids.slice(2).forEach(function(k){more.appendChild(k)});var b=el("button","tag","さらに絞り込む ▼");b.id="mb";b.type="button";b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls","more");b.onclick=function(){more.hidden=!more.hidden;b.setAttribute("aria-expanded",more.hidden?"false":"true");mbLabel()};box.appendChild(b);box.appendChild(more)})();
+(function(){var box=document.getElementById("filters"),kids=Array.prototype.slice.call(box.children),more=el("div");more.id="more";more.hidden=true;kids.slice(2).forEach(function(k){more.appendChild(k)});var b=el("button","tag","さらに絞り込む ▼");b.id="mb";b.type="button";b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls","more");b.onclick=function(){more.hidden=!more.hidden;b.setAttribute("aria-expanded",more.hidden?"false":"true");mbLabel()};var rw=el("div","frow"),rb=el("button","tag","リセット");rb.type="button";rb.id="rb";rb.onclick=resetF;rw.appendChild(b);rw.appendChild(rb);box.appendChild(rw);box.appendChild(more)})();
+function resetF(){F.q="";F.perm="";F.len="";F.dif="";F.genre="";F.sort="post";F.demo=false;F.tags=[];var bx=document.getElementById("filters");Array.prototype.forEach.call(bx.querySelectorAll("input[type=search]"),function(i){i.value=""});Array.prototype.forEach.call(bx.querySelectorAll("select"),function(x){x.selectedIndex=0});Array.prototype.forEach.call(bx.querySelectorAll("input[type=checkbox]"),function(x){x.checked=false});Array.prototype.forEach.call(bx.querySelectorAll("button.tag[aria-pressed]"),function(x){x.setAttribute("aria-pressed","false")});renderList()}
 function mbLabel(){var b=document.getElementById("mb");if(!b)return;var n=(F.genre?1:0)+(F.len?1:0)+(F.dif?1:0)+(F.sort!=="post"?1:0)+F.tags.length,o=b.getAttribute("aria-expanded")==="true";b.textContent=(o?"閉じる ▲":"さらに絞り込む ▼")+(n?"("+n+"件選択中)":"")}
 function ok(p){
 if(F.q&&(p.title+p.game).toLowerCase().indexOf(F.q)<0)return false;
@@ -151,7 +153,7 @@ return F.tags.every(function(t){return p.tags.indexOf(t)>=0})}
 function renderList(){
 var l=document.getElementById("list");l.textContent="";l.className="list"+(F.view==="grid"?" grid":"");document.querySelectorAll("#vt button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===F.view?"true":"false")});mbLabel();
 var a=POSTS.filter(ok).sort(function(x,y){var k=F.sort==="rel"?"rel":"date";return(y[k]||"").localeCompare(x[k]||"")});
-a.forEach(function(p){var i=el("a","item"),bd=el("div","bd");i.href="#post-"+p.id;i.appendChild(thumb(p));bd.appendChild(el("h2",null,p.title));bd.appendChild(el("div","sub",p.game+" / "+rel(p.rel)+" / "+p.price+" / 記事 "+fmt(p.date)));bd.appendChild(facts(p));bd.appendChild(el("p","one",p.one));i.appendChild(bd);l.appendChild(i)});
+a.forEach(function(p){var i=el("a","item"),bd=el("div","bd");i.href="#post-"+p.id;i.appendChild(thumb(p));bd.appendChild(el("h2",null,p.title));bd.appendChild(el("div","sub",p.game+" / "+rel(p.rel)+(priceOk(p.price)?" / "+p.price:"")+" / 記事 "+fmt(p.date)));bd.appendChild(facts(p));bd.appendChild(el("p","one",p.one));i.appendChild(bd);l.appendChild(i)});
 document.getElementById("count").textContent=a.length+"件";
 if(!a.length)l.appendChild(el("p","empty","条件に合う記事がありません。絞り込みを減らしてください。"))}
 /* post */
@@ -166,7 +168,7 @@ if(id){var f=document.createElement("iframe");f.src="https://www.youtube-nocooki
 box.appendChild(vb);
 box.appendChild(el("p",null,p.one||""));if(p.review)box.appendChild(el("p",null,p.review));
 var b=el("section","box");b.appendChild(el("h2",null,"配信のための情報"));var d=document.createElement("dl");
-[["ジャンル",p.genre],["発売日",rel(p.rel)],["配信許可",PERM[p.perm]||"要確認"],["体験版",p.demo?"あり":"なし"],["1プレイの長さ",p.len],["難易度",p.dif],["人数・参加",p.ply],["価格",p.price],["ネタバレ",p.spoil?"注意が必要":"気にならない"]].forEach(function(r){d.appendChild(el("dt",null,r[0]));d.appendChild(el("dd",null,r[1]||"-"))});b.appendChild(d);box.appendChild(b);
+[["ジャンル",p.genre],["発売日",rel(p.rel)],["配信許可",PERM[p.perm]||"配信要確認"],["体験版",p.demo?"あり":"なし"],["1プレイの長さ",p.len],["難易度",p.dif],["人数・参加",p.ply],["価格",priceOk(p.price)?p.price:""],["ネタバレ",p.spoil?"注意が必要":"気にならない"]].forEach(function(r){if(r[0]==="価格"&&!r[1])return;d.appendChild(el("dt",null,r[0]));d.appendChild(el("dd",null,r[1]||"-"))});b.appendChild(d);box.appendChild(b);
 if(lines(p.pro).length){var t=el("section","box"),pp=el("p",null,lines(p.pro).map(function(x){return"・"+x}).join("\n"));t.appendChild(el("h2",null,"刺さった点"));pp.style.cssText="margin:0;white-space:pre-wrap";t.appendChild(pp);box.appendChild(t)}
 var tg=el("div","facts");(p.tags||[]).forEach(function(x){tg.appendChild(el("span","f",x))});box.appendChild(tg)}
 /* maker */
