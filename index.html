@@ -29,8 +29,11 @@ nav a[aria-current="page"]{color:var(--ink)}nav a[aria-current="page"]::after{op
 .hero h1{margin:0 0 16px;font-size:clamp(28px,7.6vw,68px);line-height:1.2;font-weight:900;letter-spacing:-.01em}
 .hero h1::after{content:"";display:inline-block;width:.42em;height:.42em;margin-left:.2em;vertical-align:.45em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5' shape-rendering='crispEdges'%3E%3Cpath fill='%23ffc928' d='M2 0h1v5H2z M0 2h5v1H0z'/%3E%3C/svg%3E") center/contain no-repeat}
 .hero p{margin:0;color:var(--mute);max-width:32em}
-#sq{position:sticky;top:var(--hh,70px);z-index:4;background:var(--bg);margin:28px 0 0;padding:12px 0;border-bottom:2px dashed var(--line)}
+#sq{margin:28px 0 0;padding:12px 0;border-bottom:2px dashed var(--line)}
 .filters{border-bottom:2px dashed var(--line);padding:16px 0;margin:0 0 14px;display:grid;gap:12px}
+.item .sl{justify-self:start;display:inline-block;margin-top:6px;padding:3px 12px;border:2px solid var(--line);border-radius:999px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+.item .sl:hover{border-color:var(--accent);color:var(--accent)}
+.gi a{color:var(--ink);word-break:break-all}
 #up{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:900 12px/1.1 inherit;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s}
 #up.on{opacity:1;pointer-events:auto}
 #up:hover{border-color:var(--accent);color:var(--accent)}
@@ -126,9 +129,9 @@ function rel(d){return d?fmt(d):"発売日未定"}
 function thumb(p){var d=el("div","th");function fb(){d.textContent=(p.game||"?").charAt(0)}if(p.thumb){var im=document.createElement("img");im.alt="";im.loading="lazy";im.onerror=function(){d.textContent="";fb()};im.src=p.thumb;d.appendChild(im)}else fb();return d}
 var USE=["誰でも楽しめる","雑談向き","やりこみ系"];var KIND=["ローグライク・ライト","スイカゲームライク","ローグライク","デッキ構築"];var TAGS=USE.concat(KIND);
 var POSTS=[
-{id:"2026-12-16-might-and-mushroom",date:"2026-12-16",game:"進撃のキノコ勇者",title:"進撃のキノコ勇者:かわいいキノコ軍団で挑むローグライク",video:"tLVFqVMywuk",genre:"ストラテジー",rel:"",thumb:"images/might-and-mushroom.jpg",perm:"ok",demo:true,len:"1〜2時間",dif:"ふつう",ply:"1人",price:"未発表",spoil:false,tags:["やりこみ系","ローグライク","デッキ構築"],one:"ショップ構築とキノコ軍団の自動戦闘で進める、ローグライク。",review:"身近なキノコという要素、キャラクターのかわいさ、ユニークさにより親しみやすいローグライク系でした。ローグライクでオンラインPvP要素があるのも珍しいです。",pro:""},
-{id:"2026-12-09-mochi-cats",date:"2026-12-09",game:"Mochi Cats",title:"Mochi Cats:2個セットで落とす、猫のマージパズル",video:"ZR9uTzF9bds",genre:"パズル",rel:"2026-12-08",thumb:"images/mochi-cats.jpg",perm:"unknown",demo:false,len:"30分以上",dif:"やさしい",ply:"1〜8人",price:"3.99ドル",spoil:false,tags:["雑談向き","スイカゲームライク"],one:"2個セットで落として猫を合体させていく、マージ系のパズル。",review:"2つセットになったスイカライクは初めてでした。斬新で楽しいです。猫の唸り声もかわいくて初心者から遊べる内容だと思います。",pro:""},
-{id:"2026-12-02-sushisnk",date:"2026-12-02",game:"SUSHISNK",title:"SUSHISNK:お寿司列車で危険な宇宙を駆け抜けろ",video:"cOyyg3uZSFE",genre:"アクション",rel:"",thumb:"images/SUSHISNK.png",perm:"ok",demo:true,len:"30分程度",dif:"ややむずかしい",ply:"1人",price:"未発表",spoil:false,tags:["誰でも楽しめる","ローグライク・ライト"],one:"ローグライク系だが、寿司のかわいさで視聴者も楽しみやすい。",review:"独特な操作が難しかったけどそれが癖になった。本来は視聴者に楽しさが伝わりづらいローグライク系だけど、寿司という親しみやすさや見た目のかわいらしさで、視聴者もすごく楽しんでくれた。赤身や白身、軍艦などいろんな組み合わせでそれぞれの強みがあって、多様なゲーム攻略が楽しめた。",pro:"独特な操作方法が、慣れると癖になる\n赤身・白身・軍艦など、組み合わせごとに強みがあり、攻略の幅が広い\n見た目がかわいく、視聴者も楽しみやすい"}];
+{id:"2026-12-16-might-and-mushroom",date:"2026-12-16",game:"進撃のキノコ勇者",title:"進撃のキノコ勇者:かわいいキノコ軍団で挑むローグライク",video:"tLVFqVMywuk",genre:"ストラテジー",rel:"",thumb:"images/might-and-mushroom.jpg",perm:"ok",demo:true,len:"1〜2時間",dif:"ふつう",ply:"1人",price:"未発表",dev:"GooloolooGames",pub:"Erabit",steam:"https://store.steampowered.com/app/4231860/",spoil:false,tags:["やりこみ系","ローグライク","デッキ構築"],one:"ショップ構築とキノコ軍団の自動戦闘で進める、ローグライク。",review:"身近なキノコという要素、キャラクターのかわいさ、ユニークさにより親しみやすいローグライク系でした。ローグライクでオンラインPvP要素があるのも珍しいです。",pro:""},
+{id:"2026-12-09-mochi-cats",date:"2026-12-09",game:"Mochi Cats",title:"Mochi Cats:2個セットで落とす、猫のマージパズル",video:"ZR9uTzF9bds",genre:"パズル",rel:"2026-12-08",thumb:"images/mochi-cats.jpg",perm:"unknown",demo:false,len:"30分以上",dif:"やさしい",ply:"1〜8人",price:"3.99ドル",dev:"OYU Games",pub:"OYU Games",steam:"https://store.steampowered.com/app/5445180/Mochi_Cats/",spoil:false,tags:["雑談向き","スイカゲームライク"],one:"2個セットで落として猫を合体させていく、マージ系のパズル。",review:"2つセットになったスイカライクは初めてでした。斬新で楽しいです。猫の唸り声もかわいくて初心者から遊べる内容だと思います。",pro:""},
+{id:"2026-12-02-sushisnk",date:"2026-12-02",game:"SUSHISNK",title:"SUSHISNK:お寿司列車で危険な宇宙を駆け抜けろ",video:"cOyyg3uZSFE",genre:"アクション",rel:"",thumb:"images/SUSHISNK.png",perm:"ok",demo:true,len:"30分程度",dif:"ややむずかしい",ply:"1人",price:"未発表",dev:"Kariya_Zucchini",pub:"Kariya_Zucchini",steam:"https://store.steampowered.com/app/5332210/SUSHISNK/",spoil:false,tags:["誰でも楽しめる","ローグライク・ライト"],one:"ローグライク系だが、寿司のかわいさで視聴者も楽しみやすい。",review:"独特な操作が難しかったけどそれが癖になった。本来は視聴者に楽しさが伝わりづらいローグライク系だけど、寿司という親しみやすさや見た目のかわいらしさで、視聴者もすごく楽しんでくれた。赤身や白身、軍艦などいろんな組み合わせでそれぞれの強みがあって、多様なゲーム攻略が楽しめた。",pro:"独特な操作方法が、慣れると癖になる\n赤身・白身・軍艦など、組み合わせごとに強みがあり、攻略の幅が広い\n見た目がかわいく、視聴者も楽しみやすい"}];
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function ytId(v){v=(v||"").trim();if(/^[\w-]{11}$/.test(v))return v;var m=v.match(/(?:v=|youtu\.be\/|\/live\/|\/shorts\/|\/embed\/)([\w-]{11})/);return m?m[1]:""}
 function fmt(d){var p=(d||"").split("-");return p.length===3?p[0]+"年"+(+p[1])+"月"+(+p[2])+"日":d}
@@ -159,7 +162,7 @@ return F.tags.every(function(t){return p.tags.indexOf(t)>=0})}
 function renderList(){
 var l=document.getElementById("list");l.textContent="";l.className="list"+(F.view==="grid"?" grid":"");document.querySelectorAll("#vt button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===F.view?"true":"false")});mbLabel();
 var a=POSTS.filter(ok).sort(function(x,y){var k=F.sort==="rel"?"rel":"date";return(y[k]||"").localeCompare(x[k]||"")});
-a.forEach(function(p){var i=el("a","item"),bd=el("div","bd");i.href="#post-"+p.id;i.appendChild(thumb(p));bd.appendChild(el("h2",null,p.title));bd.appendChild(el("div","sub",p.game+" / "+rel(p.rel)+(priceOk(p.price)?" / "+p.price:"")+" / 記事 "+fmt(p.date)));bd.appendChild(facts(p));bd.appendChild(el("p","one",p.one));i.appendChild(bd);l.appendChild(i)});
+a.forEach(function(p){var i=el("a","item"),bd=el("div","bd");i.href="#post-"+p.id;i.appendChild(thumb(p));bd.appendChild(el("h2",null,p.title));bd.appendChild(el("div","sub",p.game+" / "+rel(p.rel)+(priceOk(p.price)?" / "+p.price:"")+" / 記事 "+fmt(p.date)));bd.appendChild(facts(p));bd.appendChild(el("p","one",p.one));if(p.steam){var sl=el("span","sl","Steamページ ↗");sl.setAttribute("role","link");sl.tabIndex=0;function go(e){e.preventDefault();e.stopPropagation();window.open(p.steam,"_blank","noopener")}sl.onclick=go;sl.onkeydown=function(e){if(e.key==="Enter")go(e)};bd.appendChild(sl)}i.appendChild(bd);l.appendChild(i)});
 document.getElementById("count").textContent=a.length+"件";
 if(!a.length)l.appendChild(el("p","empty","条件に合う記事がありません。絞り込みを減らしてください。"))}
 /* post */
@@ -173,12 +176,13 @@ var id=ytId(p.video),vb=el("div","video");
 if(id){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+id;f.title=p.title||"配信動画";f.allow="encrypted-media; picture-in-picture";f.allowFullscreen=true;f.loading="lazy";vb.appendChild(f)}else vb.textContent="動画が未設定です。YouTubeのURLを入れると、ここに埋め込まれます。";
 box.appendChild(vb);
 box.appendChild(el("p",null,p.one||""));if(p.review)box.appendChild(el("p",null,p.review));
+var gi=el("section","box gi");gi.appendChild(el("h2",null,"ゲーム情報"));var gd=document.createElement("dl");[["ジャンル",p.genre],["開発元",p.dev],["パブリッシャー",p.pub],["URL",p.steam]].forEach(function(r){gd.appendChild(el("dt",null,r[0]));var dd=el("dd");if(r[0]==="URL"&&r[1]){var a=el("a",null,"Steamストアページ");a.href=r[1];a.target="_blank";a.rel="noopener";dd.appendChild(a)}else dd.textContent=r[1]||"-";gd.appendChild(dd)});gi.appendChild(gd);box.appendChild(gi);
 var b=el("section","box");b.appendChild(el("h2",null,"配信のための情報"));var d=document.createElement("dl");
-[["ジャンル",p.genre],["発売日",rel(p.rel)],["配信許可",PERM[p.perm]||"配信要確認"],["体験版",p.demo?"あり":"なし"],["1プレイの長さ",p.len],["難易度",p.dif],["人数・参加",p.ply],["価格",priceOk(p.price)?p.price:""],["ネタバレ",p.spoil?"注意が必要":"気にならない"]].forEach(function(r){if(r[0]==="価格"&&!r[1])return;d.appendChild(el("dt",null,r[0]));d.appendChild(el("dd",null,r[1]||"-"))});b.appendChild(d);box.appendChild(b);
+[["発売日",rel(p.rel)],["配信許可",PERM[p.perm]||"配信要確認"],["1プレイの長さ",p.len],["難易度",p.dif],["人数・参加",p.ply],["価格",p.price||"未発表"],["体験版",p.demo?"あり":"なし"],["ネタバレ",p.spoil?"注意が必要":"気にならない"]].forEach(function(r){d.appendChild(el("dt",null,r[0]));d.appendChild(el("dd",null,r[1]||"-"))});b.appendChild(d);box.appendChild(b);
 if(lines(p.pro).length){var t=el("section","box"),pp=el("p",null,lines(p.pro).map(function(x){return"・"+x}).join("\n"));t.appendChild(el("h2",null,"刺さった点"));pp.style.cssText="margin:0;white-space:pre-wrap";t.appendChild(pp);box.appendChild(t)}
 var tg=el("div","facts");(p.tags||[]).forEach(function(x){tg.appendChild(el("span","f",x))});box.appendChild(tg)}
 /* maker */
-var S={date:new Date().toISOString().slice(0,10),game:"",title:"",video:"",genre:GEN[0],rel:"",thumb:"",perm:"unknown",demo:false,len:LEN[1],dif:DIF[1],ply:PLY[0],price:"",spoil:false,tags:[],one:"",pro:""};
+var S={date:new Date().toISOString().slice(0,10),game:"",title:"",video:"",genre:GEN[0],rel:"",thumb:"",perm:"unknown",demo:false,len:LEN[1],dif:DIF[1],ply:PLY[0],price:"",dev:"",pub:"",steam:"",spoil:false,tags:[],one:"",pro:""};
 var form=document.getElementById("form");
 function tx(lbl,key,type,rows){var w=el("label",null,lbl),i=rows?document.createElement("textarea"):document.createElement("input");if(rows)i.rows=rows;else i.type=type||"text";i.value=S[key];i.oninput=function(){S[key]=i.value;upd()};w.appendChild(i);return w}
 function sl(lbl,key,opts,map){var w=el("label",null,lbl),s=document.createElement("select");opts.forEach(function(v){var o=el("option",null,map?map[v]:v);o.value=v;s.appendChild(o)});s.value=S[key];s.onchange=function(){S[key]=s.value;upd()};w.appendChild(s);return w}
@@ -186,15 +190,15 @@ function ck(lbl,key){var w=el("label",null),i=document.createElement("input");i.
 (function(){var g=el("div","g2");g.appendChild(tx("日付","date","date"));g.appendChild(tx("ゲーム名","game"));form.appendChild(g);
 form.appendChild(tx("記事タイトル","title"));form.appendChild(tx("YouTubeのURL","video"));var g1=el("div","g2");g1.appendChild(sl("ジャンル","genre",GEN));g1.appendChild(tx("ゲームの発売日(未定なら空欄)","rel","date"));form.appendChild(g1);form.appendChild(tx("サムネイル画像のURLまたはパス(例: images/game.jpg)","thumb"));
 var g2=el("div","g2");g2.appendChild(sl("配信許可(公式で確認した結果)","perm",["ok","guide","unknown"],PERM));g2.appendChild(sl("1プレイの長さ","len",LEN));g2.appendChild(sl("難易度","dif",DIF));g2.appendChild(sl("人数・参加","ply",PLY));form.appendChild(g2);
-var g3=el("div","g2");g3.appendChild(tx("価格","price"));var c=el("div");c.appendChild(ck("体験版あり","demo"));c.appendChild(ck("ネタバレ注意","spoil"));g3.appendChild(c);form.appendChild(g3);
+form.appendChild(tx("開発元","dev"));form.appendChild(tx("パブリッシャー","pub"));form.appendChild(tx("SteamストアページのURL","steam"));var g3=el("div","g2");g3.appendChild(tx("価格","price"));var c=el("div");c.appendChild(ck("体験版あり","demo"));c.appendChild(ck("ネタバレ注意","spoil"));g3.appendChild(c);form.appendChild(g3);
 var tg=el("div","frow"),tg2=el("div","frow");tg.appendChild(el("b",null,"向き"));tg2.appendChild(el("b",null,"系統"));TAGS.forEach(function(t){var b=el("button","tag",t);b.type="button";b.setAttribute("aria-pressed","false");b.onclick=function(){var i=S.tags.indexOf(t);if(i<0)S.tags.push(t);else S.tags.splice(i,1);b.setAttribute("aria-pressed",i<0?"true":"false");upd()};(USE.indexOf(t)>=0?tg:tg2).appendChild(b)});form.appendChild(tg);form.appendChild(tg2);
 form.appendChild(tx("一言(配信向きの理由)","one"));
 form.appendChild(tx("刺さった点(1行に1つ)","pro","text",3))})();
 function upd(){
 var slug=S.game.replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"").toLowerCase()||"post";
-var o={id:S.date+"-"+slug,date:S.date,game:S.game,title:S.title,video:ytId(S.video),genre:S.genre,rel:S.rel,thumb:S.thumb.trim(),perm:S.perm,demo:S.demo,len:S.len,dif:S.dif,ply:S.ply,price:S.price,spoil:S.spoil,tags:S.tags.slice(),one:S.one,pro:S.pro};
+var o={id:S.date+"-"+slug,date:S.date,game:S.game,title:S.title,video:ytId(S.video),genre:S.genre,rel:S.rel,thumb:S.thumb.trim(),perm:S.perm,demo:S.demo,len:S.len,dif:S.dif,ply:S.ply,price:S.price,dev:S.dev,pub:S.pub,steam:S.steam.trim(),spoil:S.spoil,tags:S.tags.slice(),one:S.one,pro:S.pro};
 document.getElementById("out").value=JSON.stringify(o,null,1)+",";
-postView({date:S.date,game:S.game,title:S.title,video:S.video,genre:S.genre,rel:S.rel,thumb:S.thumb.trim(),perm:S.perm,demo:S.demo,len:S.len,dif:S.dif,ply:S.ply,price:S.price,spoil:S.spoil,tags:S.tags,one:S.one,pro:S.pro},document.getElementById("preview"))}
+postView({date:S.date,game:S.game,title:S.title,video:S.video,genre:S.genre,rel:S.rel,thumb:S.thumb.trim(),perm:S.perm,demo:S.demo,len:S.len,dif:S.dif,ply:S.ply,price:S.price,dev:S.dev,pub:S.pub,steam:S.steam.trim(),spoil:S.spoil,tags:S.tags,one:S.one,pro:S.pro},document.getElementById("preview"))}
 (function(){var h=document.querySelector("header"),u=document.getElementById("up");function hh(){document.documentElement.style.setProperty("--hh",h.offsetHeight+"px")}hh();window.addEventListener("resize",hh);window.addEventListener("load",hh);window.addEventListener("scroll",function(){u.classList.toggle("on",window.scrollY>400)},{passive:true});u.onclick=function(){window.scrollTo({top:0,behavior:"smooth"})}})();
 /* router */
 function route(){
