@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>脳汁ぷらねっと 対戦部屋</title>
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#efeaff;--sub:#b9b2e6;--card:#1a1d3a;--line:#2c2f5c}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(circle at 50% -10%,#3a2a86 0%,#1c1550 45%,#0f1020 85%) fixed;color:var(--ink);font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;font-weight:800}
+main{max-width:1100px;margin:0 auto;padding:16px 14px 40px}
+.mochi{font-family:"Mochiy Pop One",sans-serif;font-weight:400}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.logo{font-size:clamp(22px,4vw,32px);margin:0;background:linear-gradient(180deg,#ffd0f0,#ff4fc0 55%,#b04dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.code{display:flex;align-items:center;gap:10px;background:#14122e;border:2px solid #ffd166;border-radius:16px;padding:6px 14px}
+.code small{color:var(--sub);font-size:13px}
+.code b{font-size:clamp(30px,6vw,46px);color:#ffd166;letter-spacing:4px}
+.join{margin:10px 0 0;color:var(--sub);font-size:14px;font-weight:500;word-break:break-all}
+.join b{color:#fff;font-weight:800}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;padding:10px 18px;min-height:44px;cursor:pointer;color:#fff;background:#2c2f5c}
+button.go{background:linear-gradient(90deg,#ff4fa3,#b04dff);font-size:18px;padding:10px 26px}
+button:disabled{opacity:.4;cursor:default}
+select{font:inherit;font-size:16px;padding:8px;border-radius:10px;min-height:44px}
+.st{margin-left:auto;color:var(--sub);font-size:14px}
+.seats{display:grid;gap:12px;grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+.card{position:relative;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;min-height:220px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.card.empty{border-style:dashed;align-items:center;justify-content:center;color:var(--sub)}
+.card .pn{font-size:13px;color:var(--sub)}
+.card .nm{font-size:clamp(20px,3vw,28px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .sc{font-size:clamp(34px,6vw,58px);line-height:1.1}
+.card .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:15px}
+.tag{padding:3px 10px;border-radius:999px;background:#2c2f5c;font-size:14px}
+.tag.ot{background:#e63946}.tag.fv{background:linear-gradient(90deg,#ff5fa2,#ffd23f,#5ff2c0,#7fb2ff);color:#1a1530}
+.tag.done{background:#1d8a52}.tag.dc{background:#6b7280}
+.card .stt{font-size:16px;color:#ffd166}
+.card.win{border-color:#ffd23f;box-shadow:0 0 0 3px rgba(255,210,63,.35),0 0 40px rgba(255,210,63,.35)}
+.rk{position:absolute;top:10px;right:12px;font-size:40px}
+.card .x{position:absolute;bottom:8px;right:8px;min-height:36px;padding:4px 10px;font-size:13px;background:#3a3d63}
+.wait{margin-top:18px}
+.wait h2{font-size:16px;margin:0 0 8px;color:var(--sub)}
+.wait ol{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.wait li{background:#14122e;border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;display:flex;align-items:center;gap:8px}
+.wait li small{color:var(--sub);font-weight:500}
+.wait li button{min-height:34px;padding:4px 10px;font-size:13px;background:#b04dff}
+.banner{margin:14px 0 0;text-align:center;font-size:clamp(22px,4vw,34px);color:#ffd23f;min-height:1.3em}
+.msg{color:#ff8a95;font-size:14px}
+body.stream .ctl,body.stream .wait,body.stream .card .x{display:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <h1 class="logo mochi">脳汁ぷらねっと 対戦</h1>
+    <div class="code"><small>部屋コード</small><b class="mochi" id="code">----</b></div>
+  </div>
+  <p class="join">参加する人はこのURLを開いてね：<b id="url"></b></p>
+  <div class="ctl">
+    <button class="go" id="start" disabled>スタート</button>
+    <button id="next" disabled>次の組へ</button>
+    <button id="abort" disabled>試合を止める</button>
+    <label>人数 <select id="max"><option>2</option><option>3</option><option>4</option><option>1</option></select></label>
+    <button id="strm">配信用の表示</button>
+    <span class="st" id="st">つないでいます…</span>
+  </div>
+  <div class="seats" id="seats"></div>
+  <div class="banner mochi" id="banner"></div>
+  <div class="wait"><h2 id="wh">待っている人</h2><ol id="wl"></ol></div>
+  <p class="msg" id="msg"></p>
+</main>
+<script src="room-net.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var q=new URLSearchParams(location.search);
+  if(q.get('stream')==='1')document.body.classList.add('stream');
+  var code=(q.get('code')||'').replace(/\D/g,'');
+  try{if(!code)code=sessionStorage.getItem('nj_host_code')||''}catch(e){}
+  if(!/^\d{4,6}$/.test(code))code=String(1000+Math.floor(Math.random()*9000));
+  try{sessionStorage.setItem('nj_host_code',code)}catch(e){}
+  $('code').textContent=code;
+  var EV=(q.get('event')||'').trim().toLowerCase(),LOCAL=q.get('local')==='1';
+  var base=location.href.replace(/[?#].*$/,'').replace(/room\.html$/,'');
+  var joinUrl=base+'?room='+code+(EV?'&event='+encodeURIComponent(EV):'')+(LOCAL?'&local=1':'');
+  $('url').textContent=joinUrl;
+  $('strm').onclick=function(){var u=location.href.replace(/[?#].*$/,'')+'?code='+code+'&stream=1'+(LOCAL?'&local=1':'');window.open(u,'_blank')};
+
+  var me={id:'h'+Date.now().toString(36),meta:function(){return{id:me.id,role:'host',name:'観測者',joined:0}}};
+  var net=null,stream=document.body.classList.contains('stream');
+  var players=[],seats=[],max=2,round=0,phase='lobby',stats={},played={},manual=null;
+  // 配信用の表示は、操作する側のページから状態を受け取るだけ
+  var snap=null;
+
+  function present(id){return players.some(function(p){return p.id===id})}
+  function nameOf(id){var p=players.find(function(p){return p.id===id});return p?p.name:(stats[id]&&stats[id].name)||'？'}
+  function queue(){
+    return players.filter(function(p){return p.name&&seats.indexOf(p.id)<0})
+      .sort(function(a,b){var pa=played[a.id]||0,pb=played[b.id]||0;return pa-pb||a.joined-b.joined});
+  }
+  function fill(){
+    if(phase!=='lobby')return;
+    seats=seats.filter(present).slice(0,max);
+    var qq=queue();while(seats.length<max&&qq.length)seats.push(qq.shift().id);
+  }
+  function bcast(){if(net&&!stream)net.send({t:'seats',ids:seats,max:max,round:round,phase:phase,stats:pub(),names:seats.map(nameOf)})}
+  function pub(){var o={};seats.forEach(function(id){o[id]=stats[id]||null});return o}
+
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function render(){
+    var view=stream&&snap?snap:{seats:seats,max:max,phase:phase,stats:stats,names:seats.map(nameOf)};
+    var box=$('seats');box.textContent='';box.style.setProperty('--n',Math.max(1,view.max));
+    var done=view.phase==='result',order=view.seats.slice().sort(function(a,b){return ((view.stats[b]||{}).score||0)-((view.stats[a]||{}).score||0)});
+    for(var i=0;i<view.max;i++){
+      var id=view.seats[i];
+      if(!id){box.appendChild(el('div','card empty','あき（'+(i+1)+'P）'));continue}
+      var s=view.stats[id]||{},c=el('div','card');
+      c.appendChild(el('div','pn',(i+1)+'P'));
+      c.appendChild(el('div','nm',view.names[i]||'？'));
+      c.appendChild(el('div','sc mochi',(s.score||0).toLocaleString()));
+      var row=el('div','row');
+      if(s.dc)row.appendChild(el('span','tag dc','切断'));
+      else if(s.done)row.appendChild(el('span','tag done','終了'));
+      else if(view.phase==='playing'){
+        if(s.intro||s.left==null)row.appendChild(el('span','tag','3・2・1…'));
+        else{var l=s.left|0;row.appendChild(el('span','tag'+(s.ot?' ot':''),(s.ot?'延長戦 ':'のこり ')+Math.floor(l/60)+':'+String(l%60).padStart(2,'0')))}
+        if(s.fever)row.appendChild(el('span','tag fv','FEVER'));
+      }else row.appendChild(el('span','tag','じゅんびOK'));
+      if(s.combo>1&&!s.done)row.appendChild(el('span','tag',s.combo+'コンボ'));
+      if(s.clears)row.appendChild(el('span','tag','ブラックホール×'+s.clears));
+      c.appendChild(row);
+      if(done){var rnk=order.indexOf(id)+1;c.appendChild(el('div','rk mochi',rnk===1?'👑':rnk+'位'));if(rnk===1)c.classList.add('win')}
+      if(!stream&&view.phase==='lobby'){var x=el('button','x','席から外す');x.onclick=(function(pid){return function(){seats=seats.filter(function(v){return v!==pid});manual=true;played[pid]=(played[pid]||0)+1;fill();bcast();render()}})(id);c.appendChild(x)}
+      box.appendChild(c);
+    }
+    if(done){var w=order[0],wn=view.names[view.seats.indexOf(w)]||'？';$('banner').textContent=w?(view.seats.length>1?wn+' さんの勝ち！ ':wn+' さん ')+((view.stats[w]||{}).score||0).toLocaleString()+' 点':''}
+    else if(view.phase==='playing')$('banner').textContent='対戦中！';
+    else $('banner').textContent=view.seats.length?'スタートを待っています':'参加者を待っています';
+    if(!stream){
+      var wl=$('wl');wl.textContent='';var qq=queue();
+      $('wh').textContent='待っている人（'+qq.length+'人）';
+      qq.forEach(function(p){var li=el('li');li.appendChild(el('span',null,p.name));if(played[p.id])li.appendChild(el('small',null,played[p.id]+'回プレイ'));
+        if(phase==='lobby'&&seats.length<max){var b=el('button',null,'席に入れる');b.onclick=function(){seats.push(p.id);bcast();render()};li.appendChild(b)}
+        wl.appendChild(li)});
+      $('start').disabled=!(phase==='lobby'&&seats.length>0);
+      $('next').disabled=!(phase==='result'||(phase==='lobby'&&seats.length>0));
+      $('abort').disabled=phase!=='playing';
+      $('max').disabled=phase!=='lobby';
+    }
+  }
+  function checkDone(){
+    if(phase!=='playing')return;
+    if(seats.every(function(id){var s=stats[id]||{};return s.done||s.dc})){
+      phase='result';
+      var w=seats.slice().sort(function(a,b){return ((stats[b]||{}).score||0)-((stats[a]||{}).score||0)})[0];
+      bcast();render();
+    }
+  }
+  function onMsg(m){
+    if(!m||typeof m!=='object')return;
+    if(stream){if(m.t==='seats'){snap={seats:m.ids||[],max:m.max||2,phase:m.phase||'lobby',stats:m.stats||{},names:m.names||[]};render()}return}
+    if((m.t==='st'||m.t==='end')&&m.round===round&&seats.indexOf(m.id)>=0){
+      var s=stats[m.id]||(stats[m.id]={});
+      if(s.done)return;
+      s.score=Math.max(0,Math.round(+m.score||0));s.name=nameOf(m.id);
+      if(m.t==='st'){s.left=+m.left||0;s.combo=m.combo|0;s.ot=!!m.ot;s.fever=!!m.fever;s.clears=m.clears|0;s.intro=!!m.intro}
+      else{s.done=true;s.clears=m.clears|0;s.maxCombo=m.maxCombo|0;s.combo=0;s.fever=false}
+      checkDone();render();soon();
+    }
+  }
+  var tmr=0;function soon(){if(tmr)return;tmr=setTimeout(function(){tmr=0;bcast()},500)}
+  function onPresence(list){
+    if(stream)return;
+    players=list.filter(function(p){return p&&p.role==='player'&&p.id&&p.name}).map(function(p){return{id:String(p.id),name:String(p.name).slice(0,12),joined:+p.joined||0}});
+    if(phase==='playing'){seats.forEach(function(id){if(!present(id)){var s=stats[id]||(stats[id]={});if(!s.done)s.dc=true}});checkDone()}
+    fill();bcast();render();
+  }
+  function send3(m){if(!net)return;net.send(m);setTimeout(function(){net.send(m)},400);setTimeout(function(){net.send(m)},1200)}
+  $('max').onchange=function(){max=+this.value||2;fill();bcast();render()};
+  $('start').onclick=function(){
+    if(phase!=='lobby'||!seats.length)return;
+    round++;stats={};seats.forEach(function(id){stats[id]={name:nameOf(id),score:0,intro:true}});
+    phase='playing';
+    send3({t:'start',round:round,seed:Math.floor(Math.random()*2147483647),ids:seats.slice()});
+    bcast();render();
+  };
+  $('abort').onclick=function(){if(phase!=='playing')return;if(!confirm('この試合を止めますか？'))return;send3({t:'abort',round:round});phase='lobby';stats={};bcast();render()};
+  $('next').onclick=function(){
+    seats.forEach(function(id){played[id]=(played[id]||0)+1});
+    seats=[];stats={};phase='lobby';fill();bcast();render();
+  };
+  render();
+  function connect(){
+    if(!window.NJNet||!window.NJNet.mode()){$('st').textContent='';$('msg').textContent='config.js にSupabaseの設定を入れてね（ローカルで試すときはURLに ?local=1）';return}
+    net=window.NJNet.connect(code,me,{msg:onMsg,presence:onPresence,status:function(s){$('st').textContent=s==='ok'?(stream?'配信用の表示':'部屋を開きました'):'通信が切れました。ページを開き直してね'}});
+    if(!stream)setInterval(bcast,2000);
+  }
+  if(LOCAL||window.supabase)connect();
+  else{var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';sc.onload=connect;sc.onerror=function(){$('msg').textContent='通信の部品を読みこめませんでした'};document.head.appendChild(sc)}
+})();
+</script>
+</body>
+</html>

@@ -27,6 +27,12 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .rkr .btn{padding:10px 16px;background:#b04dff}
 .rks{margin:0;font-size:14px;min-height:1.2em;color:#2a1f3d}.rks.err{color:#e63946}.rks.ok{color:#1d8a52;font-weight:800}
 .rkl{font-size:14px;color:#4f63d8;font-weight:800}
+body.room #go,body.room #rs{display:none!important}
+.rm{width:100%;max-width:320px;background:#1a1d2e;color:#fff;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.rmh{font-weight:800;font-size:15px}.rmh b{font-family:"Mochiy Pop One",sans-serif;font-weight:400;font-size:20px;color:#ffd166;letter-spacing:2px;margin-left:4px}
+.rmr{display:flex;gap:6px}.rmr input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px;border:2px solid #3a3d63;border-radius:10px;color:#2a1f3d;background:#fff}
+.rmr .btn{padding:10px 16px;background:#ff4fa3}
+.rms{margin:0;font-size:14px;min-height:1.2em;color:#d9d4ff}.rms.ok{color:#7bf1a8;font-weight:800}.rms.err{color:#ff8a95}
 </style>
 </head>
 <body>
@@ -364,7 +370,7 @@ function start(d){
   if(!d.balls)for(let i=0;i<27;i++){const v=[2,2,2,4,4,8][i%6],r=rad(v);balls.push(mk(r+Math.random()*(W-2*r),r+Math.random()*(H-2*r),v))}
   $('ov').className=running?'ov off':'ov';ui();
 }
-function go(){try{window.__njGo&&window.__njGo()}catch(e){}$('cp').style.display='none';$('cpt').style.display='none';bestAt=best;$('res').className='';
+function go(){(window.__njGoHooks||[]).forEach(function(f){try{f()}catch(e){}});$('cp').style.display='none';$('cpt').style.display='none';bestAt=best;$('res').className='';
   start();balls=[];const vs=[2,2,2,4,4,8];
   for(let i=0;i<27;i++){const v=vs[i%6],a=i*2.39996,d=7+15*Math.sqrt(i);balls.push(mk(W/2+Math.cos(a)*d,H/2+Math.sin(a)*d,v))}
   balls.sort(()=>Math.random()-.5).forEach((b,i)=>{const a=i*2.39996,d=7+15*Math.sqrt(i);b.x=W/2+Math.cos(a)*d;b.y=H/2+Math.sin(a)*d});
@@ -382,7 +388,7 @@ function end(why){payCombo();running=false;mag=null;bgmStop();$('tbox').classLis
    if(score>bestAt&&score>0){const nb=document.createElement('div');nb.className='newb';nb.textContent='ベスト更新！';$('ovp').appendChild(nb)}}
   {const r=$('res');r.innerHTML='';const sec=f=>(Math.round(f/6)/10).toString().replace(/\.0$/,'')+'秒';
    const rows=[['ブラックホール',clears+' 回'],['最大コンボ',SG.maxCombo],['合体',SG.merges+' 回'],['プレイ時間',Math.round(t/60)+' 秒'],['hd','スコアの内訳'],['合体',SG.sc.merge],['コンボボーナス',SG.sc.combo],['ブラックホール',SG.sc.bh]];for(const [k,v] of rows){if(k==='hd'){const h=document.createElement('span');h.className='rh';h.textContent=v;r.append(h);continue}const a=document.createElement('span'),b=document.createElement('b');a.textContent=k;b.textContent=typeof v==='number'&&rows.indexOf(rows.find(x=>x[0]==='hd'))<rows.findIndex(x=>x[0]===k&&x[1]===v)?v.toLocaleString()+' 点':v;r.append(a,b)}r.className='on'}
-  $('go').textContent='もう一度';$('ov').className='ov';try{window.__njEnd&&window.__njEnd(score)}catch(e){}$('cp').style.display='';$('cp').textContent='結果をコピー';$('cpt').style.display='none'}
+  $('go').textContent='もう一度';$('ov').className='ov';(window.__njEndHooks||[]).forEach(function(f){try{f(score)}catch(e){console.error(e)}});$('cp').style.display='';$('cp').textContent='結果をコピー';$('cpt').style.display='none'}
 function addScore(p,k){score+=p;if(SG.sc&&k)SG.sc[k]=(SG.sc[k]||0)+p;if(score>best){best=score;try{localStorage.setItem('jishaku2048',best)}catch(e){}}}
 function pulse(x,y){
   rings.push({x,y,r:10,l:1});shk+=5;tone(180,.25,'sawtooth',.07,.35);
@@ -580,9 +586,11 @@ const ro=new ResizeObserver(size);ro.observe(cv);size();
 window.claude?.hot?.snapshot?.(()=>({balls:balls.map(b=>({x:b.x,y:b.y,vx:b.vx,vy:b.vy,v:b.v})),score,maxV,t,running,bonus,ext,ot,clears,otT,calls}));
 const h=window.claude?.hot;
 h?.ready?h.ready(start):start(h?.data??{});
+window.__njGame={state:()=>({score,combo,ot,fever:fever>0,maxV,clears,running,intro:intro>0,left:Math.max(0,Math.ceil((TLIM+ext+bonus-t)/60)),maxCombo:SG.maxCombo}),go:()=>{au();go()},stop:()=>{if(running||intro>0){running=false;intro=0;mag=null;bgmStop();start();$('ov').className='ov'}},audio:()=>au()};
 requestAnimationFrame(loop);
 }
 </script>
+<script src="room-net.js"></script>
 <script>
 // ===== 大会ランキング（Supabase） =====
 (function () {
@@ -649,8 +657,8 @@ requestAnimationFrame(loop);
     setInterval(banner, 30000);
   }).catch(function () {});
 
-  window.__njGo = function () { $('rk').style.display = 'none'; sent = false; };
-  window.__njEnd = function (score) {
+  (window.__njGoHooks = window.__njGoHooks || []).push(function () { $('rk').style.display = 'none'; sent = false; });
+  (window.__njEndHooks = window.__njEndHooks || []).push(function (score) {
     lastScore = Math.max(0, Math.round(score || 0));
     playMs = Math.round(performance.now() - (window.__njStart || performance.now()));
     sent = false;
@@ -663,7 +671,7 @@ requestAnimationFrame(loop);
     if (st === 'before') status('大会は ' + fmt(event.starts_at) + ' からです');
     else if (st === 'after') status('この大会は終わりました');
     else status('名前を入れて「登録」を押してね');
-  };
+  });
 
   function submit() {
     if (busy || sent) return;
@@ -690,6 +698,122 @@ requestAnimationFrame(loop);
   ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) {
     $('rk').addEventListener(t, function (e) { e.stopPropagation(); });
   });
+})();
+
+</script>
+<script>
+// ===== 対戦部屋（プレイヤー側） =====
+(function () {
+  var q = new URLSearchParams(location.search);
+  var CODE = (q.get('room') || '').replace(/\D/g, '');
+  if (!/^\d{4,6}$/.test(CODE)) return;
+  var $ = function (i) { return document.getElementById(i); };
+  document.body.classList.add('room');
+
+  // 部屋の画面（ゲームの上の重ね画面の中に出す）
+  var box = document.createElement('div');
+  box.className = 'rm';
+  box.innerHTML = '<div class="rmh">対戦部屋 <b id="rmc"></b></div>' +
+    '<div class="rmr" id="rmj"><input id="rmn" maxlength="12" placeholder="なまえ（12文字まで）" autocomplete="nickname" enterkeyhint="go"><button class="btn" id="rmb">入室</button></div>' +
+    '<p class="rms" id="rms">名前を入れて「入室」を押してね</p>';
+  $('ov').insertBefore(box, $('res'));
+  $('rmc').textContent = CODE;
+  ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) { box.addEventListener(t, function (e) { e.stopPropagation(); }); });
+  try { $('rmn').value = localStorage.getItem('nj_name') || ''; } catch (e) {}
+  $('ovp').textContent = '観測者がスタートすると、みんな同時に始まるよ';
+
+  var me = { id: '', name: '', joined: 0 };
+  try { me.id = sessionStorage.getItem('nj_room_id') || ''; } catch (e) {}
+  if (!me.id) { me.id = 'p' + Date.now().toString(36) + Math.floor(performance.now() * 1000).toString(36); try { sessionStorage.setItem('nj_room_id', me.id); } catch (e) {} }
+  me.meta = function () { return { id: me.id, role: 'player', name: me.name, joined: me.joined }; };
+
+  var net = null, phase = 'lobby', seats = [], max = 2, round = 0, playing = 0, endedRound = 0, sendIv = 0, origRandom = Math.random;
+  function status(t, cls) { var e = $('rms'); e.textContent = t; e.className = 'rms' + (cls ? ' ' + cls : ''); }
+
+  function seededRandom(seed) {
+    var a = seed >>> 0;
+    return function () { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function lobbyText() {
+    if (!net) return;
+    var i = seats.indexOf(me.id);
+    if (playing) return;
+    if (phase !== 'lobby' && endedRound && endedRound === round) { status(phase === 'result' ? '結果が出たよ！配信を見てね' : 'おつかれさま！ほかの人が終わるまで待ってね', 'ok'); return; }
+    if (phase === 'playing' && i < 0) { status('いま対戦中！順番が来るまで待っててね'); return; }
+    if (i >= 0) status('あなたの番です！観測者がスタートすると始まるよ（' + (i + 1) + 'P）', 'ok');
+    else status('入室しました。順番が来るまで待っててね');
+  }
+  function sendState() {
+    var G = window.__njGame; if (!G || !net || !playing) return;
+    var s = G.state();
+    net.send({ t: 'st', id: me.id, round: playing, score: s.score, left: s.left, combo: s.combo, ot: s.ot, fever: s.fever, maxV: s.maxV, clears: s.clears, intro: s.intro });
+  }
+  function onMsg(m) {
+    if (!m || typeof m !== 'object') return;
+    if (m.t === 'seats') {
+      seats = Array.isArray(m.ids) ? m.ids.slice(0, 4) : []; max = m.max || 2;
+      if (m.round > round) round = m.round;
+      phase = m.phase || 'lobby';
+      lobbyText();
+    } else if (m.t === 'start') {
+      if (!Array.isArray(m.ids) || m.ids.indexOf(me.id) < 0 || m.round === playing || m.round === endedRound) return;
+      seats = m.ids; round = m.round; playing = m.round;
+      Math.random = seededRandom(m.seed | 0);
+      status('スタート！', 'ok');
+      window.__njGame.go();
+      clearInterval(sendIv); sendIv = setInterval(sendState, 500); sendState();
+    } else if (m.t === 'abort') {
+      if (playing && (!m.round || m.round === playing)) {
+        clearInterval(sendIv); playing = 0; Math.random = origRandom;
+        window.__njGame.stop();
+        status('観測者がこの試合を止めました');
+      }
+    }
+  }
+  (window.__njEndHooks = window.__njEndHooks || []).push(function (score) {
+    if (!playing) return;
+    var r = playing; playing = 0; endedRound = r;
+    clearInterval(sendIv); Math.random = origRandom;
+    var s = window.__njGame.state();
+    if (net) {
+      net.send({ t: 'end', id: me.id, round: r, score: score, maxCombo: s.maxCombo, clears: s.clears });
+      setTimeout(function () { net && net.send({ t: 'end', id: me.id, round: r, score: score, maxCombo: s.maxCombo, clears: s.clears }); }, 1500);
+    }
+    status('おつかれさま！結果は配信で発表されるよ', 'ok');
+  });
+
+  function join() {
+    if (net) return;
+    var name = $('rmn').value.replace(/\s+/g, ' ').trim();
+    if (!name) { status('名前を入れてね', 'err'); $('rmn').focus(); return; }
+    if (name.length > 12) { status('名前は12文字までだよ', 'err'); return; }
+    try { localStorage.setItem('nj_name', name); } catch (e) {}
+    var rk = $('rkn'); if (rk && !rk.value) rk.value = name;
+    me.name = name; me.joined = Date.now();
+    $('rmb').disabled = true; status('つないでいます…');
+    try { window.__njGame.audio(); } catch (e) {}
+    var go = function () {
+      if (!window.NJNet || !window.NJNet.mode()) { status('部屋につなげませんでした（設定を確認してね）', 'err'); $('rmb').disabled = false; return; }
+      net = window.NJNet.connect(CODE, me, {
+        msg: onMsg,
+        presence: function () {},
+        status: function (s) {
+          if (s === 'ok') { $('rmj').style.display = 'none'; lobbyText(); if (!seats.length) status('入室しました。観測者の合図を待ってね'); }
+          else { status('通信が切れました。ページを開き直してね', 'err'); }
+        }
+      });
+    };
+    if (window.NJNet && window.NJNet.mode() === 'local') go();
+    else if (window.supabase) go();
+    else {
+      var sc = document.createElement('script');
+      sc.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+      sc.onload = go; sc.onerror = function () { status('部屋につなげませんでした', 'err'); $('rmb').disabled = false; };
+      document.head.appendChild(sc);
+    }
+  }
+  $('rmb').addEventListener('click', join);
+  $('rmn').addEventListener('keydown', function (e) { if (e.key === 'Enter') join(); });
 })();
 
 </script>
